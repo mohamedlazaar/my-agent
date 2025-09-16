@@ -1,0 +1,31 @@
+# Code Review Agent - Project Rules
+
+## 1. Configuration-First Architecture
+- All user-customizable behavior should be configurable via `review.config.json`
+- Environment variables take precedence over config file values
+- Use Zod schemas for all configuration validation
+- Provide sensible defaults for all configuration options
+
+## 2. Security and Safety
+- Never log or expose sensitive information (API keys, file contents)
+- Validate all file paths to prevent directory traversal attacks
+- Sanitize user inputs before processing
+- Use environment variables for secrets, never hardcode them
+
+## 3. Performance and Efficiency
+- Apply file filtering early in the pipeline to reduce processing overhead
+- Cache parsed configuration to avoid re-parsing on subsequent runs
+- Use compiled regex patterns for file matching
+- Implement lazy loading for non-critical resources
+
+## 4. Error Handling and User Experience
+- Provide clear, actionable error messages for configuration issues
+- Gracefully handle missing configuration files with helpful guidance
+- Validate configuration on startup and fail fast with clear error messages
+- Include examples and documentation in error messages
+
+## 5. Code Organization and Maintainability
+- Separate concerns: config loading, validation, and business logic
+- Use TypeScript interfaces for all data structures
+- Keep functions pure and testable where possible
+- Follow the existing code style and patterns in the codebase

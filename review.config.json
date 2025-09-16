@@ -1,0 +1,25 @@
+{
+  "excludePatterns": [
+    "dist/**",
+    "node_modules/**",
+    "*.lock",
+    "*.log",
+    "coverage/**",
+    "*.min.js",
+    "*.bundle.js"
+  ],
+  "includePatterns": [
+    "**/*.ts",
+    "**/*.js",
+    "**/*.tsx",
+    "**/*.jsx",
+    "**/*.py",
+    "**/*.go",
+    "**/*.rs"
+  ],
+  "severity": "medium",
+  "maxFiles": 50,
+  "model": "models/gemini-2.5-flash",
+  "maxSteps": 10,
+  "customPrompt": "You are an expert code reviewer with a focus on security, performance, and maintainability. Pay special attention to potential security vulnerabilities and performance bottlenecks."
+}

@@ -3,6 +3,11 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "start": "bun run index.ts",
+    "config:init": "bun run src/cli.ts init",
+    "config:validate": "bun run src/cli.ts validate"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
@@ -12,6 +17,7 @@
   "dependencies": {
     "@ai-sdk/google": "^2.0.14",
     "ai": "^5.0.44",
+    "minimatch": "^10.0.1",
     "simple-git": "^3.28.0",
     "zod": "^4.1.8"
   }
